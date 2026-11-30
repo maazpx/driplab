@@ -562,3 +562,9 @@ main{min-height:calc(100vh - 76px - 140px)}
 @keyframes aboutFloat{50%{transform:rotate(-3deg) translateY(-12px)}}
 @media(max-width:900px){.about-lab{grid-template-columns:1fr;gap:40px}.about-logo{max-width:420px}}
 @media(prefers-reduced-motion:reduce){.about-ring,.about-logo img,.about-tape div{animation:none}}
+
+.product-image.has-photo,
+.product-modal .product-image.has-photo,
+.cart-thumb {
+  background: radial-gradient(circle at 50% 42%, #4a4a4e 0%, #35353a 55%, #26262a 100%);
+}
