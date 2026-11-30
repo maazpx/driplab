@@ -566,5 +566,5 @@ main{min-height:calc(100vh - 76px - 140px)}
 .product-image.has-photo,
 .product-modal .product-image.has-photo,
 .cart-thumb {
-  background: radial-gradient(circle at 50% 42%, #4a4a4e 0%, #35353a 55%, #26262a 100%);
+  background: radial-gradient(circle at 50% 42%, #4a4a4e 0%, #35353a 55%, #26262a 100%) !important;
 }
