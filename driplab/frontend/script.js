@@ -170,8 +170,7 @@ async function loadDrop() {
 function renderDrop() {
   const d = state.drop; if (!d) return;
   const num = pad2(d.number).padStart(3, '0');
-  $('heroEyebrow').textContent = `DROP ${num} / LIMITED EDITION`;
-  $('dropNumberTitle').textContent = num;
+  $('heroEyebrow').textContent = `DRIPLAB / DROP ${num} / LIMITED EDITION`;  $('dropNumberTitle').textContent = num;
   if ($('dropNumber')) $('dropNumber').textContent = num;
   $('hero004').textContent = num;
   const nameEl = $('dropName'); clear(nameEl);
