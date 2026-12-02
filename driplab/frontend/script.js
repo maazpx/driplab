@@ -686,6 +686,23 @@ function setupGame() {
   }
 }
 
+/* ---------- galeria do jogo: passa as fotos ao passar o mouse ---------- */
+function setupGameGallery() {
+  const art = $('gameArt'); if (!art) return;
+  const shots = [...art.querySelectorAll('.game-shot')];   // [0] = capa, [1..4] = cenas
+  if (shots.length < 2) return;
+  let timer = null, i = 0;
+  const show = n => shots.forEach((s, k) => s.classList.toggle('active', k === n));
+  const start = () => {
+    if (timer) return;
+    i = 1; show(i);
+    timer = setInterval(() => { i = i >= shots.length - 1 ? 1 : i + 1; show(i); }, 2000);
+  };
+  const stop = () => { clearInterval(timer); timer = null; i = 0; show(0); };
+  art.addEventListener('mouseenter', start);
+  art.addEventListener('mouseleave', stop);
+  art.addEventListener('click', () => (timer ? stop() : start()));   // celular: toque liga/desliga
+}
 
 const scrollObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -699,7 +716,7 @@ if ($('rewards')) scrollObserver.observe($('rewards'));
 
 /* ---------- inicialização ---------- */
 async function init() {
-  setupGame(); updateCartBadge(); renderAccountButton(); setAuthMode('login');
+  setupGame(); setupGameGallery(); updateCartBadge(); renderAccountButton(); setAuthMode('login');
   if (location.protocol === 'file:') {
     $('products').replaceChildren(h('p', { class: 'empty-note', text: 'Abra o site pelo servidor: http://localhost:3000 (veja o README). Abrir o arquivo direto não conecta à API.' }));
     return;
